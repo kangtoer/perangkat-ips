@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOER.MY.ID — Perangkat Ajar & Catatan Guru IPS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-500/25 group-hover:scale-105 transition">
+                    T
+                </div>
+                <div>
+                    <span class="text-lg font-extrabold tracking-tight block leading-none">
+                        TOER<span class="text-blue-600 dark:text-blue-400">.MY.ID</span>
+                    </span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                        Catatan Guru IPS • Gratis & Terbuka
+                    </span>
+                </div>
+            </a>
+
+            <!-- Nav Links & Theme Toggle -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#beranda" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Beranda</a>
+                    <a href="#katalog" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Katalog Perangkat</a>
+                    <a href="#tentang" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Tentang</a>
+                </nav>
+
+                <button id="theme-toggle" aria-label="Ganti Tema" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:ring-2 hover:ring-blue-500/50 transition">
+                    <i id="theme-icon" class="fas fa-sun text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative overflow-hidden py-16 sm:py-24 px-5 sm:px-6">
+        <!-- Decorative Background Blur -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/15 dark:bg-blue-500/10 blur-3xl rounded-full"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 mb-6">
+                <i class="fas fa-graduation-cap"></i>
+                Perangkat Ajar Kurikulum Merdeka • TP 2026/2027
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-5">
+                Pusat Perangkat &amp; <span class="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-500 bg-clip-text text-transparent">Catatan Guru IPS</span> Siap Pakai
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Kumpulan dokumen <strong>RTL, Prota, Promes</strong>, dan perangkat pembelajaran SMP Fase D yang bisa diakses serta digunakan secara cuma-cuma oleh siapa saja.
+            </p>
+
+            <!-- Live Search Bar -->
+            <div class="max-w-2xl mx-auto relative mb-8">
+                <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Cari nama file, kategori (RTL, Prota, Promes), atau semester..."
+                    class="w-full pl-12 pr-28 py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-xl shadow-slate-200/40 dark:shadow-none focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base"
+                >
+                <span id="result-count" class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                    0 file
+                </span>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-10 text-sm">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-base leading-none" id="stat-total">0</div>
+                        <div class="text-xs text-slate-500">Total Dokumen</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-base leading-none">Fase D</div>
+                        <div class="text-xs text-slate-500">SMP Kelas VIII</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                        <i class="fas fa-lock-open"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-base leading-none">100% Gratis</div>
+                        <div class="text-xs text-slate-500">Akses Google Drive</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Dokumen -->
+    <main id="katalog" class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-6 pb-20">
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition">
+                    Semua
+                </button>
+                <button data-filter="RTL" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">
+                    RTL
+                </button>
+                <button data-filter="Prota" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">
+                    Prota
+                </button>
+                <button data-filter="Promes" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">
+                    Promes
+                </button>
+                <button data-filter="Ganjil" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">
+                    Semester Ganjil
+                </button>
+                <button data-filter="Genap" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">
+                    Semester Genap
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid Cards -->
+        <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dirender otomatis oleh JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-20">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3 class="text-lg font-bold mb-1">Dokumen tidak ditemukan</h3>
+            <p class="text-sm text-slate-500">Coba gunakan kata kunci pencarian atau filter kategori lain.</p>
+        </div>
+
+        <!-- Tombol Muat Lebih Banyak (Pagination) -->
+        <div id="load-more-wrap" class="hidden text-center mt-10">
+            <button id="load-more-btn" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-semibold text-sm shadow-sm transition">
+                <i class="fas fa-plus mr-2"></i> Muat Dokumen Lainnya
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer / Tentang -->
+    <footer id="tentang" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-10 px-5 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200">TOER.MY.ID</span> — Catatan Guru IPS (SMP PGRI 1 Kuwarasan).
+            </div>
+            <div>
+                &copy; 2026 Disusun oleh Catur Pamungkas, S.Pd. • Gratis untuk pendidik &amp; siswa.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Interaktivitas -->
+    <script>
+        // ============================================================
+        // 1. DATA DOKUMEN GOOGLE DRIVE (Mudah Ditambah / Diedit)
+        // ============================================================
+        const driveResources = [
+            {
+                title: "Kelas VIII - RTL Semester Ganjil",
+                category: "RTL",
+                semester: "Ganjil",
+                fileType: "DOCX",
+                desc: "Rencana dan Tindak Lanjut (RTL) Semester Ganjil – 15 pekan, 60 JP (Potensi Bencana Alam, Perubahan Iklim, Sistem Ekonomi, Perdagangan Internasional).",
+                url: "https://drive.google.com/open?id=136mNqK-taUzWsqOp2G4uIBb2QomWvTJv&usp=drive_copy"
+            },
+            {
+                title: "Kelas VIII - RTL Semester Genap",
+                category: "RTL",
+                semester: "Genap",
+                fileType: "DOCX",
+                desc: "Rencana dan Tindak Lanjut (RTL) Semester Genap – 10 pekan, 40 JP (Perubahan Sosial Budaya & Peristiwa Penting Lokal, Nasional, Global).",
+                url: "https://drive.google.com/open?id=17OlaeUUzgypmqCkrqs7xWKuHAynNtN63&usp=drive_copy"
+            },
+            {
+                title: "Kelas VIII - Prota Kelas VIII",
+                category: "Prota",
+                semester: "Ganjil & Genap",
+                fileType: "DOCX",
+                desc: "Program Tahunan (Prota) IPS SMP Fase D Kelas VIII Tahun Pelajaran 2026/2027 (Total 25 pekan / 100 JP).",
+                url: "https://drive.google.com/open?id=1DQffKJe8DC_GskNVO6nCpcjBnR4oQ0Tp&usp=drive_copy"
+            },
+            {
+                title: "Kelas VIII - Promes Semester Genap",
+                category: "Promes",
+                semester: "Genap",
+                fileType: "DOCX",
+                desc: "Program Semester (Promes) Genap – Distribusi pekan efektif dan alokasi JP materi & kokurikuler.",
+                url: "https://drive.google.com/open?id=1v4czqif4B5XNzdRn8GD3I_DswYq8Luf8&usp=drive_copy"
+            },
+            {
+                title: "Kelas VIII - Promes Semester Ganjil",
+                category: "Promes",
+                semester: "Ganjil",
+                fileType: "DOCX",
+                desc: "Program Semester (Promes) Ganjil – Distribusi pekan efektif dan alokasi JP materi & kokurikuler (60 JP).",
+                url: "https://drive.google.com/open?id=1D1hn90ge9xM1J2gtlbz5ootKmLD0UDQz&usp=drive_copy"
+            }
+
+            // Tambahkan sisa link Google Drive kamu di sini dengan format yang sama:
+            /*
+            ,{
+                title: "Judul Dokumen",
+                category: "RTL", // Pilih: RTL / Prota / Promes / Modul / Lainnya
+                semester: "Ganjil", // Ganjil / Genap / Ganjil & Genap
+                fileType: "DOCX",
+                desc: "Deskripsi singkat isi dokumen.",
+                url: "https://drive.google.com/open?id=ID_FILE_KAMU&usp=drive_copy"
+            }
+            */
+        ];
+
+        // ============================================================
+        // 2. KONFIGURASI WARNA BADGE PER KATEGORI
+        // ============================================================
+        const badgeStyles = {
+            RTL: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+            Prota: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
+            Promes: "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300",
+            Modul: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+            Default: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+        };
+
+        // ============================================================
+        // 3. STATE & RENDER KARTU
+        // ============================================================
+        let activeFilter = "Semua";
+        let visibleCount = 12; // Jumlah kartu yang tampil awal
+
+        const gridEl = document.getElementById("cards-grid");
+        const emptyEl = document.getElementById("empty-state");
+        const searchInput = document.getElementById("search-input");
+        const resultCountEl = document.getElementById("result-count");
+        const statTotalEl = document.getElementById("stat-total");
+        const loadMoreWrap = document.getElementById("load-more-wrap");
+        const loadMoreBtn = document.getElementById("load-more-btn");
+
+        function getFilteredData() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            return driveResources.filter(item => {
+                const matchFilter =
+                    activeFilter === "Semua" ||
+                    item.category === activeFilter ||
+                    item.semester.toLowerCase().includes(activeFilter.toLowerCase());
+
+                const matchSearch =
+                    !keyword ||
+                    item.title.toLowerCase().includes(keyword) ||
+                    item.desc.toLowerCase().includes(keyword) ||
+                    item.category.toLowerCase().includes(keyword) ||
+                    item.semester.toLowerCase().includes(keyword);
+
+                return matchFilter && matchSearch;
+            });
+        }
+
+        function renderCards() {
+            const filtered = getFilteredData();
+            const toShow = filtered.slice(0, visibleCount);
+
+            statTotalEl.textContent = driveResources.length;
+            resultCountEl.textContent = `${filtered.length} file`;
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                loadMoreWrap.classList.add("hidden");
+                return;
+            }
+
+            emptyEl.classList.add("hidden");
+
+            gridEl.innerHTML = toShow.map(item => {
+                const badgeClass = badgeStyles[item.category] || badgeStyles.Default;
+                return `
+                    <article class="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 dark:hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${badgeClass}">
+                                    ${item.category}
+                                </span>
+                                <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1">
+                                    <i class="far fa-file-word text-blue-500"></i> ${item.fileType}
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold leading-snug mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                                ${item.title}
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                                ${item.desc}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                <i class="far fa-calendar-alt mr-1"></i> ${item.semester}
+                            </span>
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                                Buka Drive <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            if (filtered.length > visibleCount) {
+                loadMoreWrap.classList.remove("hidden");
+            } else {
+                loadMoreWrap.classList.add("hidden");
+            }
+        }
+
+        // Event Filter Buttons
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.className = "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition";
+                });
+                btn.className = "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition";
+                activeFilter = btn.dataset.filter;
+                visibleCount = 12;
+                renderCards();
+            });
+        });
+
+        // Event Search
+        searchInput.addEventListener("input", () => {
+            visibleCount = 12;
+            renderCards();
+        });
+
+        // Event Load More
+        loadMoreBtn.addEventListener("click", () => {
+            visibleCount += 12;
+            renderCards();
+        });
+
+        // Dark / Light Mode Toggle + LocalStorage
+        const themeToggleBtn = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+
+        function applyTheme(isDark) {
+            document.documentElement.classList.toggle("dark", isDark);
+            themeIcon.className = isDark ? "fas fa-sun text-amber-400" : "fas fa-moon text-indigo-600";
+        }
+
+        const savedTheme = localStorage.getItem("toer-theme");
+        applyTheme(savedTheme ? savedTheme === "dark" : true);
+
+        themeToggleBtn.addEventListener("click", () => {
+            const isDark = !document.documentElement.classList.contains("dark");
+            localStorage.setItem("toer-theme", isDark ? "dark" : "light");
+            applyTheme(isDark);
+        });
+
+        // Render Awal
+        renderCards();
+    </script>
+</body>
+</html>
